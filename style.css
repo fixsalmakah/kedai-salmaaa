@@ -21,6 +21,11 @@
   --teks: #4A1A1E;
   --abu: #AAAAAA;
 
+  --pink: #FBE5EA;
+  --biru-muda: #E4F4FA;
+  --kuning-muda: #FFF3D7;
+  --hijau-muda: #EDF5E3;
+
   --radius: 22px;
   --bayangan: 0 4px 0 var(--o);
 }
@@ -128,43 +133,180 @@ p {
 
 
 /* =========================================
-   3. HALAMAN WELCOME
+   3. WELCOME SCREEN
 ========================================= */
 
 #welcome {
   min-height: 100vh;
-  padding: 16px;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px 16px;
+
   text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      #FFFFFF 0 5%,
+      transparent 5.5%
+    ),
+    radial-gradient(
+      circle at 90% 80%,
+      #FFFFFF 0 6%,
+      transparent 6.5%
+    ),
+    linear-gradient(
+      145deg,
+      #FFF4E9,
+      #FCE8ED 55%,
+      #EAF5F8
+    );
 
   animation: masuk 0.6s ease;
 }
 
-#welcome > img {
-  width: 100%;
-  max-width: 800px;
-  margin: auto;
-  border-radius: 24px;
-}
-
 .pintu {
-  max-width: 420px;
-  margin: 16px auto;
-  padding: 28px;
+  position: relative;
 
-  background: var(--putih);
-  border: 8px solid var(--m);
+  width: 100%;
+  max-width: 460px;
 
-  border-radius: 200px 200px 20px 20px;
+  margin: auto;
+  padding: 34px 24px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  border: 3px solid #F3C7D1;
+  border-radius: 30px;
+
+  box-shadow:
+    0 8px 0 #F3D9DF,
+    0 15px 35px #9A59651A;
 }
 
-.pintu span {
-  display: block;
+.welcome-dekorasi {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+
+  margin-bottom: 20px;
+}
+
+.welcome-dekorasi span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 58px;
+  height: 58px;
+
+  border-radius: 18px;
+
   font-size: 1.8rem;
 }
 
+.welcome-dekorasi span:nth-child(1) {
+  background: var(--pink);
+  transform: rotate(-8deg);
+}
+
+.welcome-dekorasi span:nth-child(2) {
+  background: var(--kuning-muda);
+  transform: translateY(-7px);
+}
+
+.welcome-dekorasi span:nth-child(3) {
+  background: var(--biru-muda);
+  transform: rotate(8deg);
+}
+
+.welcome-sapaan {
+  margin: 0 0 10px;
+
+  color: #B66C7D;
+
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
 .pintu h1 {
-  margin: 12px 0 20px;
+  margin: 0;
+
+  color: var(--m);
+
+  font-size: clamp(2rem, 8vw, 2.8rem);
+  line-height: 1.15;
+}
+
+.welcome-deskripsi {
+  max-width: 300px;
+
+  margin: 14px auto 22px;
+
+  color: #86636A;
+  font-size: 0.98rem;
+}
+
+.trust-signs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+
+  margin: 20px 0;
+}
+
+.trust-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 7px 12px;
+
+  border-radius: 30px;
+
+  font-size: 0.76rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.trust-item:nth-child(1) {
+  background: var(--pink);
+  color: #A94D68;
+}
+
+.trust-item:nth-child(2) {
+  background: var(--kuning-muda);
+  color: #9B7022;
+}
+
+.trust-item:nth-child(3) {
+  background: var(--hijau-muda);
+  color: #60863D;
+}
+
+.welcome-ilustrasi {
+  margin: 20px 0;
+
   font-size: 2rem;
+  letter-spacing: 8px;
+}
+
+#welcome .btn {
+  margin-top: 4px;
+}
+
+.welcome-footer {
+  margin: 24px 0 0;
+
+  color: #B18B93;
+  font-size: 0.78rem;
 }
 
 
@@ -366,17 +508,22 @@ section h2 {
 
 
 /* =========================================
-   10. KARTU LOYALITAS
+   10. LOYALTY CARD
 ========================================= */
 
-.stamp {
-  margin: 12px 0;
+.loyalty-image {
+  width: 100%;
+  max-width: 480px;
 
-  font-size: 1.5rem;
-  letter-spacing: 2px;
+  margin: 12px auto 20px;
 
-  filter: grayscale(1);
-  opacity: 0.5;
+  border-radius: 18px;
+
+  object-fit: contain;
+}
+
+#loyalitas p {
+  margin-bottom: 12px;
 }
 
 
@@ -511,27 +658,9 @@ textarea:focus {
   outline: none;
 }
 
-input[type="file"] {
-  padding: 8px;
-  font-size: 14px;
-}
-
 input[type="checkbox"] {
   accent-color: var(--m);
   cursor: pointer;
-}
-
-.cek {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-
-  font-size: 0.9rem;
-}
-
-.cek input[type="checkbox"] {
-  flex-shrink: 0;
-  margin-top: 5px;
 }
 
 
@@ -577,9 +706,42 @@ input[type="checkbox"] {
   border-radius: 12px;
 }
 
+.catatan-pembayaran {
+  margin: 14px 0;
+  padding: 12px 14px;
+
+  border: 2px solid #F3C7D1;
+  border-radius: 14px;
+
+  background: var(--pink);
+
+  color: #925366;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
 
 /* =========================================
-   18. TAMPILAN TABLET
+   18. ADMIN DAN DAFTAR PESANAN
+========================================= */
+
+article {
+  background: var(--putih);
+  border: 3px solid var(--o);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
+
+
+/* =========================================
+   19. TAMPILAN TABLET
 ========================================= */
 
 @media (max-width: 768px) {
@@ -606,7 +768,7 @@ input[type="checkbox"] {
 
 
 /* =========================================
-   19. TAMPILAN HP
+   20. TAMPILAN HP
 ========================================= */
 
 @media (max-width: 480px) {
@@ -616,15 +778,43 @@ input[type="checkbox"] {
   }
 
   #welcome {
-    padding: 10px;
+    padding: 16px 12px;
   }
 
   .pintu {
-    padding: 22px;
+    padding: 28px 18px;
+    border-radius: 26px;
   }
 
-  .pintu h1 {
-    font-size: 1.7rem;
+  .welcome-dekorasi {
+    gap: 14px;
+  }
+
+  .welcome-dekorasi span {
+    width: 50px;
+    height: 50px;
+    font-size: 1.6rem;
+  }
+
+  .welcome-sapaan {
+    font-size: 0.76rem;
+  }
+
+  .welcome-deskripsi {
+    font-size: 0.9rem;
+  }
+
+  .trust-signs {
+    gap: 7px;
+  }
+
+  .trust-item {
+    padding: 6px 9px;
+    font-size: 0.7rem;
+  }
+
+  .welcome-ilustrasi {
+    font-size: 1.8rem;
   }
 
   main {
@@ -664,7 +854,7 @@ input[type="checkbox"] {
 
 
 /* =========================================
-   20. AKSESIBILITAS
+   21. AKSESIBILITAS
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
