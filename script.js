@@ -5,7 +5,7 @@
 
 // ===== PENGATURAN PEMILIK =====
 const ADMIN_WA = "62895622903587";
-const STATUS_MANUAL = "auto"; // "auto" | "open" | "closed"
+const STATUS_MANUAL = "auto";
 
 const NOMOR = {
   DANA: "0895618345140",
@@ -31,9 +31,78 @@ const s = h => ({ [B]: h });
 
 
 // ==================================================
+// PENGATURAN VOUCHER
+// ==================================================
+
+const DISKON_VOUCHER = 1500;
+
+const VOUCHER = {
+  Senin: {
+    nama: "Voucher Senin",
+    kode: "slmayipyip",
+    hari: "Monday"
+  },
+  Kamis: {
+    nama: "Voucher Kamis",
+    kode: "fakihyipyip",
+    hari: "Thursday"
+  }
+};
+
+const PRODUK_PROMO = [
+  {
+    produk: "Netflix",
+    paket: "1U",
+    durasi: B,
+    harga: 45000
+  },
+  {
+    produk: "Netflix",
+    paket: "Semi Privat",
+    durasi: B,
+    harga: 55000
+  },
+  {
+    produk: "Canva Designer",
+    paket: "Paket",
+    durasi: B,
+    harga: 12000
+  },
+  {
+    produk: "Microsoft 365",
+    paket: "Famplan",
+    durasi: B,
+    harga: 15000
+  },
+  {
+    produk: "Viu",
+    paket: "Anlim",
+    durasi: B,
+    harga: 15000
+  },
+  {
+    produk: "GPT Plus",
+    paket: "Sharing 5U",
+    durasi: B,
+    harga: 55000
+  },
+  {
+    produk: "CapCut",
+    paket: "Sharing",
+    durasi: B,
+    harga: 35000
+  },
+  {
+    produk: "Disney+",
+    paket: "Sharing",
+    durasi: B,
+    harga: 35000
+  }
+];
+
+
+// ==================================================
 // DAFTAR PRODUK
-// Format: [nama, gambar, paket, opsi tambahan]
-// Semua gambar berada di folder images/
 // ==================================================
 
 const PRODUK = [
@@ -179,9 +248,6 @@ const $ = id => document.getElementById(id);
 const rp = n =>
   "Rp" + Number(n).toLocaleString("id-ID");
 
-const wib = (t = Date.now()) =>
-  new Date(t + 7 * 60 * 60 * 1000);
-
 const dua = n =>
   String(n).padStart(2, "0");
 
@@ -191,11 +257,65 @@ let nomor = "";
 
 
 // ==================================================
-// CEK JAM OPERASIONAL
-// Buka pukul 09.00 sampai sebelum 22.00 WIB.
+// WAKTU WIB
 // ==================================================
 
-function buka(t = Date.now()) {
+function hariWIB() {
+  return new Intl.DateTimeFormat("en-US", {
+    weekday: "long",
+    timeZone: "Asia/Jakarta"
+  }).format(new Date());
+}
+
+function jamWIB() {
+  return Number(
+    new Intl.DateTimeFormat("en-US", {
+      hour: "2-digit",
+      hourCycle: "h23",
+      timeZone: "Asia/Jakarta"
+    }).format(new Date())
+  );
+}
+
+function tanggalWIB() {
+  return new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  }).format(new Date());
+}
+
+function jamTanggalWIB() {
+  return new Intl.DateTimeFormat("id-ID", {
+    timeZone: "Asia/Jakarta",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).format(new Date());
+}
+
+
+// ==================================================
+// CEK PROMO HARI INI
+// ==================================================
+
+function hariPromo() {
+  const hari = hariWIB();
+
+  if (hari === "Monday") return VOUCHER.Senin;
+  if (hari === "Thursday") return VOUCHER.Kamis;
+
+  return null;
+}
+
+
+// ==================================================
+// CEK JAM OPERASIONAL
+// ==================================================
+
+function buka() {
   let m = STATUS_MANUAL;
 
   try {
@@ -208,7 +328,7 @@ function buka(t = Date.now()) {
     return m === "open";
   }
 
-  const jam = wib(t).getUTCHours();
+  const jam = jamWIB();
 
   return jam >= 9 && jam < 22;
 }
@@ -272,6 +392,65 @@ function isiDurasi() {
 
 
 // ==================================================
+// MENCARI PRODUK PROMO
+// ==================================================
+
+function cariPromo() {
+  if (!P || !hariPromo()) return null;
+
+  return PRODUK_PROMO.find(item =>
+    item.produk === P[0] &&
+    item.paket === $("paket").value &&
+    item.durasi === $("durasi").value
+  ) || null;
+}
+
+
+// ==================================================
+// VALIDASI VOUCHER
+// ==================================================
+
+function validasiVoucher() {
+  const kode = $("voucher").value.trim().toLowerCase();
+
+  if (!kode) {
+    return {
+      valid: false,
+      pesan: ""
+    };
+  }
+
+  const hari = hariPromo();
+
+  if (!hari) {
+    return {
+      valid: false,
+      pesan: "Voucher hanya berlaku pada hari Senin dan Kamis."
+    };
+  }
+
+  if (kode !== hari.kode) {
+    return {
+      valid: false,
+      pesan: "Kode voucher tidak sesuai dengan promo hari ini."
+    };
+  }
+
+  if (!cariPromo()) {
+    return {
+      valid: false,
+      pesan: "Produk atau durasi ini tidak termasuk promo."
+    };
+  }
+
+  return {
+    valid: true,
+    pesan: "Voucher berhasil digunakan! Potongan Rp1.500."
+  };
+}
+
+
+// ==================================================
 // DETAIL PRODUK
 // ==================================================
 
@@ -279,13 +458,13 @@ function detail(p) {
   P = p;
   O = p[3] || {};
 
-  const t = wib();
+  const t = new Date();
 
   nomor =
     "KS-" +
-    String(t.getUTCFullYear()).slice(2) +
-    dua(t.getUTCMonth() + 1) +
-    dua(t.getUTCDate()) +
+    t.getFullYear().toString().slice(2) +
+    dua(t.getMonth() + 1) +
+    dua(t.getDate()) +
     "-" +
     Math.floor(100000 + Math.random() * 900000);
 
@@ -316,9 +495,14 @@ function detail(p) {
     update();
   };
 
+  $("durasi").onchange = update;
+
   ["qty", "nama", "wa", "email", "catatan"].forEach(id => {
     $(id).value = id === "qty" ? 1 : "";
   });
+
+  $("voucher").value = "";
+  $("hasilVoucher").textContent = "";
 
   $("bayar").value = "";
 
@@ -353,7 +537,16 @@ function hitung() {
 
   const biayaTambahan = biayaSatuan * q;
 
-  const total = (h || 0) * q + biayaTambahan;
+  const subtotal = (h || 0) * q + biayaTambahan;
+
+  const hasilVoucher = validasiVoucher();
+
+  // Diskon Rp1.500 satu kali per transaksi.
+  const diskon = hasilVoucher.valid
+    ? DISKON_VOUCHER
+    : 0;
+
+  const total = Math.max(0, subtotal - diskon);
 
   return {
     q,
@@ -361,7 +554,10 @@ function hitung() {
     o,
     biayaSatuan,
     biayaTambahan,
+    subtotal,
+    diskon,
     total,
+    hasilVoucher,
     ok:
       Number.isInteger(q) &&
       q > 0 &&
@@ -385,8 +581,19 @@ function update() {
       (x.biayaTambahan
         ? `\nBiaya tambahan: ${rp(x.biayaTambahan)}`
         : "") +
-      `\nTotal: ${rp(x.total)}`
+      `\nSubtotal: ${rp(x.subtotal)}` +
+      (x.diskon
+        ? `\nDiskon voucher: -${rp(x.diskon)}`
+        : "") +
+      `\nTotal pembayaran: ${rp(x.total)}`
     : "Jumlah harus angka bulat minimal 1.";
+
+  $("hasilVoucher").textContent = x.hasilVoucher.pesan;
+
+  $("hasilVoucher").className =
+    x.hasilVoucher.valid
+      ? "voucher-berhasil"
+      : "voucher-gagal";
 
   const k = [];
 
@@ -468,15 +675,9 @@ function bayar() {
 
 function pesan() {
   const x = hitung();
-  const t = wib();
 
-  const tgl =
-    `${dua(t.getUTCDate())}/` +
-    `${dua(t.getUTCMonth() + 1)}/` +
-    `${t.getUTCFullYear()}, ` +
-    `${dua(t.getUTCHours())}.` +
-    `${dua(t.getUTCMinutes())}.` +
-    `${dua(t.getUTCSeconds())} WIB`;
+  const tgl = tanggalWIB();
+  const jam = jamTanggalWIB();
 
   const paket = [
     O.platform && $("platform").value,
@@ -489,11 +690,13 @@ function pesan() {
 
   const c = $("catatan").value.trim();
 
+  const kode = $("voucher").value.trim();
+
   return `*PESANAN KEDAI SALMAAA*
 --------------------------------
 
 Nomor Pesanan: ${nomor}
-Tanggal: ${tgl}
+Tanggal: ${tgl}, ${jam} WIB
 
 *DATA PELANGGAN*
 Nama: ${$("nama").value.trim()}
@@ -521,6 +724,11 @@ Harga satuan: ${rp(x.h)}${
       ? `\nTotal biaya tambahan: ${rp(x.biayaTambahan)}`
       : ""
   }
+Subtotal: ${rp(x.subtotal)}${
+    x.diskon
+      ? `\nVoucher: ${kode}\nDiskon: -${rp(x.diskon)}`
+      : ""
+  }
 Total pembayaran: ${rp(x.total)}
 
 Metode pembayaran: ${$("bayar").value}
@@ -529,6 +737,86 @@ Metode pembayaran: ${$("bayar").value}
 Setelah pembayaran, screenshot bukti pembayaran dan kirim ke WhatsApp admin, ya kak.
 
 Tolong dicek dan diproses yaa kak. Terima kasih! 🍅`;
+}
+
+
+// ==================================================
+// DAFTAR PROMO
+// ==================================================
+
+function tampilkanPromo() {
+  const wadah = $("promoList");
+
+  if (!wadah) return;
+
+  wadah.innerHTML = PRODUK_PROMO.map(item => {
+    const hargaDiskon = item.harga - DISKON_VOUCHER;
+
+    return `
+      <article class="promo-item">
+        <h3>${item.produk}</h3>
+        <p>${item.paket} · ${item.durasi}</p>
+        <p class="harga-normal">${rp(item.harga)}</p>
+        <p class="harga-promo">${rp(hargaDiskon)}</p>
+        <span>Hemat ${rp(DISKON_VOUCHER)}</span>
+      </article>
+    `;
+  }).join("");
+}
+
+
+// ==================================================
+// POPUP VOUCHER
+// ==================================================
+
+function tampilkanPopupVoucher() {
+  const hari = hariPromo();
+  const popup = $("promoPopup");
+
+  if (!popup) return;
+
+  if (!hari) {
+    popup.hidden = true;
+    return;
+  }
+
+  $("namaVoucher").textContent = hari.nama;
+  $("kodePromo").textContent = hari.kode;
+
+  popup.hidden = false;
+}
+
+function klaimVoucher() {
+  const hari = hariPromo();
+
+  if (!hari) return;
+
+  $("kodePromo").textContent = hari.kode;
+
+  $("klaimHasil").textContent =
+    "Kode voucher berhasil ditampilkan. Salin dan masukkan saat memesan.";
+
+  $("klaimHasil").hidden = false;
+}
+
+async function salinVoucher() {
+  const kode = $("kodePromo").textContent;
+
+  try {
+    await navigator.clipboard.writeText(kode);
+
+    $("klaimHasil").textContent =
+      "Kode voucher berhasil disalin! 💗";
+  } catch (e) {
+    $("klaimHasil").textContent =
+      "Silakan salin kode voucher secara manual: " + kode;
+  }
+
+  $("klaimHasil").hidden = false;
+}
+
+function tutupPopupVoucher() {
+  $("promoPopup").hidden = true;
 }
 
 
@@ -551,8 +839,6 @@ function status() {
       : "Lihat detail (tutup)";
   });
 
-  // Detail tetap bisa dilihat saat kedai tutup.
-  // Tombol kirim pesanan akan dinonaktifkan.
   if ($("detail").open) {
     update();
   }
@@ -565,8 +851,6 @@ function status() {
 
 if ($("grid")) {
 
-  // ===== TAMPILKAN KATALOG =====
-
   PRODUK.forEach(p => {
     const c = document.createElement("article");
 
@@ -575,28 +859,28 @@ if ($("grid")) {
     c.innerHTML = `
       <img src="${p[1]}" alt="Logo ${p[0]}">
       <h3>${p[0]}</h3>
-      <button class="btn">Lihat detail</button>
+      <button class="btn" type="button">Lihat detail</button>
     `;
 
-    // Jika gambar tidak ditemukan, kartu produk tetap tampil.
     c.querySelector("img").onerror = function () {
       this.style.display = "none";
     };
 
-    // Detail produk tetap bisa dibuka meskipun kedai tutup.
     c.querySelector("button").onclick = () => detail(p);
 
     $("grid").append(c);
   });
 
 
-  // ===== TOMBOL BUKA KEDAI =====
+  // ===== TOMBOL MASUK KEDAI =====
 
   $("buka").onclick = () => {
     $("welcome").hidden = true;
     $("toko").hidden = false;
 
     window.scrollTo(0, 0);
+
+    tampilkanPopupVoucher();
   };
 
 
@@ -620,7 +904,7 @@ if ($("grid")) {
   };
 
 
-  // ===== KIRIM PESANAN KE WHATSAPP =====
+  // ===== KIRIM PESANAN =====
 
   $("kirim").onclick = () => {
     update();
@@ -653,9 +937,22 @@ if ($("grid")) {
   };
 
 
-  // ===== JALANKAN STATUS KEDAI =====
+  // ===== TOMBOL VOUCHER =====
 
+  $("klaimVoucher").onclick = klaimVoucher;
+  $("salinVoucher").onclick = salinVoucher;
+  $("tutupPromo").onclick = tutupPopupVoucher;
+
+
+  // ===== JALANKAN WEBSITE =====
+
+  tampilkanPromo();
   status();
 
-  setInterval(status, 15000);
+  setInterval(() => {
+    status();
+    tampilkanPopupVoucher();
+  }, 60000);
+
 }
+
