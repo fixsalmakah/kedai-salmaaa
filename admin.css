@@ -1,2 +1,16 @@
-article{background:#fff;border:3px solid var(--o);border-radius:18px;padding:14px;margin-bottom:10px}
-pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+
+/* STYLE DAFTAR PESANAN ADMIN */
+
+article {
+  background: #fff;
+  border: 3px solid var(--o);
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+}
