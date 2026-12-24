@@ -1,31 +1,489 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kedai Salmaaa</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
-<section id="welcome"><img src="header.jpg" alt="Header Kedai Salmaaa"><div class="pintu"><span>🍎 🍓 🍎</span><h1>Kedai Salmaaa</h1><button id="buka" class="btn besar">Buka Kedai</button></div></section>
-<div id="toko" hidden>
-<nav><a href="#home">Home</a><a href="#katalog">Katalog</a><a href="#testimoni">Testimoni</a><a href="#loyalitas">Kartu Loyalitas</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
-<main>
-<section id="home"><img class="banner" src="header.jpg" alt="Banner"><div class="profil"><img src="profil.jpg" alt="Logo"><div><h1>Kedai Salmaaa</h1><b id="status"></b></div></div>
-<p class="bio">🚌🧀 ga‌a‌d‌a energi 🥨 ⊹ છ b‌U‌at ngeluh 🧩 ⋮ seⓂ️ua my e‌n‌e‌rgi gue ꒰ 🍅✋ kepake 🍓 𓈈 buat menjajakan 𓏲 🫕 dagangan ╭╯ m‌a‌n‌t‌a‌p ☀️ ini ◌ ↷ 24/7 🍄🐤 ໒꒱</p></section>
-<section id="katalog"><h2>Katalog 🍎</h2><div id="grid"></div></section>
-<section id="testimoni" class="kartu"><h2>Testimoni</h2><p>Bukti transaksi ada di kanal Telegram Salma proof 🪷</p><a class="btn" href="https://t.me/slmaarchive" target="_blank" rel="noopener">Buka Salma proof</a></section>
-<section id="loyalitas" class="kartu"><h2>Kartu Loyalitas</h2><div class="stamp">🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎</div><p>Setiap belanja minimal Rp15.000, kamu berhak mendapatkan 1 stamp, lho! Kumpulkan 10 stamp dan tukarkan dengan 1 aplikasi premium GRATIS dari Kedai Salmaaa! 🎁 Makasih sudah terus jajan dan support Kedai Salmaaa. Happy shopping, sweetie! ❤️</p><p>Stamp diberikan setelah admin memeriksa transaksimu. Untuk menukar 10 stamp, hubungi admin.</p></section>
-<section id="faq"><h2>FAQ</h2>
-<details><summary>Bagaimana cara memesan?</summary><p>Pilih produk, isi data, bayar, lalu kirim pesanan lewat WhatsApp.</p></details>
-<details><summary>Apakah bukti bayar terkirim otomatis?</summary><p>Tidak. Lampirkan sendiri di chat WhatsApp setelah pesan terbuka.</p></details>
-<details><summary>Kapan kedai buka?</summary><p>09.00–22.00 WIB.</p></details></section>
-<section id="kontak" class="kartu"><h2>Kontak</h2><p>Jam operasional 09.00–22.00 WIB</p><button id="kontakWa" class="btn">WhatsApp Admin</button></section>
-</main>
-<footer><b>KEDAI SALMAA ♡</b><p>Terima kasih sudaaa jajan gess!</p><p>Crafted with care ✧</p><p>© 2026 Kedai Salmaa. Seluruh Hak Dilindungi</p></footer>
-</div>
-<dialog id="detail"><button class="tutup" aria-label="Tutup">✕</button><h2 id="judul"></h2><p id="info" class="info"></p>
-<div id="pilih"></div>
-<label>Jumlah<input id="qty" type="number" min="1" step="1" value="1"></label>
-<p id="hitung" class="total"></p>
-<label>Nama<input id="nama"></label><label>Nomor WhatsApp<input id="wa" inputmode="tel"></label>
-<label id="lEmail">Email (wajib)<input id="email" type="email"></label><label id="lCatatan">Catatan (opsional)<input id="catatan"></label>
-<label>Metode pembayaran<select id="bayar"><option value="">Pilih dulu</option><option>QRIS</option><option>DANA</option><option>ShopeePay</option><option>GoPay</option></select></label>
-<div id="instruksi"></div>
-<label>Siapkan bukti pembayaran<input id="bukti" type="file" accept="image/*,.pdf"></label>
-<label class="cek"><input id="setuju" type="checkbox"> Saya akan melampirkan bukti ini sendiri di WhatsApp dan sudah membaca keterangan produk.</label>
-<p id="kurang" class="info"></p><button id="kirim" class="btn besar">Kirim pesanan ke WhatsApp</button></dialog>
-<script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kedai Salmaaa</title>
+  <meta name="description" content="Selamat datang di Kedai Salmaaa! Temukan berbagai aplikasi premium dengan harga terjangkau.">
+
+  <meta name="theme-color" content="#D12D38">
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS Website -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =====================================
+       HALAMAN PEMBUKA / WELCOME
+  ====================================== -->
+
+  <section id="welcome">
+
+    <img
+      src="images/header.jpg"
+      alt="Header Kedai Salmaaa"
+    >
+
+    <div class="pintu">
+
+      <span>🍎 🍓 🍎</span>
+
+      <h1>Kedai Salmaaa</h1>
+
+      <button
+        id="buka"
+        class="btn besar"
+        type="button"
+      >
+        Buka Kedai
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       HALAMAN UTAMA TOKO
+  ====================================== -->
+
+  <div id="toko" hidden>
+
+    <!-- NAVIGASI -->
+
+    <nav aria-label="Navigasi utama">
+
+      <a href="#home">Home</a>
+
+      <a href="#katalog">Katalog</a>
+
+      <a href="#testimoni">Testimoni</a>
+
+      <a href="#loyalitas">Kartu Loyalitas</a>
+
+      <a href="#faq">FAQ</a>
+
+      <a href="#kontak">Kontak</a>
+
+    </nav>
+
+
+    <main>
+
+      <!-- =================================
+           HOME
+      ================================== -->
+
+      <section id="home">
+
+        <img
+          class="banner"
+          src="images/header.jpg"
+          alt="Banner Kedai Salmaaa"
+        >
+
+        <div class="profil">
+
+          <img
+            src="images/profil.jpg"
+            alt="Logo Kedai Salmaaa"
+          >
+
+          <div>
+
+            <h1>Kedai Salmaaa</h1>
+
+            <b id="status"></b>
+
+          </div>
+
+        </div>
+
+        <p class="bio">
+          🚌🧀 ga‌a‌d‌a energi 🥨 ⊹ છ b‌U‌at ngeluh 🧩 ⋮
+          seⓂ️ua my e‌n‌e‌rgi gue ꒰ 🍅✋ kepake 🍓 𓈈
+          buat menjajakan 𓏲 🫕 dagangan ╭╯
+          m‌a‌n‌t‌a‌p ☀️ ini ◌ ↷ 24/7 🍄🐤 ໒꒱
+        </p>
+
+      </section>
+
+
+      <!-- =================================
+           KATALOG PRODUK
+      ================================== -->
+
+      <section id="katalog">
+
+        <h2>Katalog 🍎</h2>
+
+        <!-- Produk dibuat otomatis oleh script.js -->
+
+        <div id="grid"></div>
+
+      </section>
+
+
+      <!-- =================================
+           TESTIMONI
+      ================================== -->
+
+      <section id="testimoni" class="kartu">
+
+        <h2>Testimoni</h2>
+
+        <p>
+          Bukti transaksi ada di kanal Telegram
+          Salma proof 🪷
+        </p>
+
+        <a
+          class="btn"
+          href="https://t.me/slmaarchive"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buka Salma proof
+        </a>
+
+      </section>
+
+
+      <!-- =================================
+           KARTU LOYALITAS
+      ================================== -->
+
+      <section id="loyalitas" class="kartu">
+
+        <h2>Kartu Loyalitas</h2>
+
+        <div class="stamp">
+          🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎
+        </div>
+
+        <p>
+          Setiap belanja minimal Rp15.000,
+          kamu berhak mendapatkan 1 stamp, lho!
+          Kumpulkan 10 stamp dan tukarkan dengan
+          1 aplikasi premium GRATIS dari Kedai Salmaaa! 🎁
+
+          Makasih sudah terus jajan dan support
+          Kedai Salmaaa. Happy shopping, sweetie! ❤️
+        </p>
+
+        <p>
+          Stamp diberikan setelah admin memeriksa
+          transaksimu. Untuk menukar 10 stamp,
+          hubungi admin.
+        </p>
+
+      </section>
+
+
+      <!-- =================================
+           FAQ
+      ================================== -->
+
+      <section id="faq">
+
+        <h2>FAQ</h2>
+
+        <details>
+
+          <summary>Bagaimana cara memesan?</summary>
+
+          <p>
+            Pilih produk, isi data, bayar,
+            lalu kirim pesanan lewat WhatsApp.
+          </p>
+
+        </details>
+
+
+        <details>
+
+          <summary>
+            Apakah bukti bayar terkirim otomatis?
+          </summary>
+
+          <p>
+            Tidak. Lampirkan sendiri di chat
+            WhatsApp setelah pesan terbuka.
+          </p>
+
+        </details>
+
+
+        <details>
+
+          <summary>Kapan kedai buka?</summary>
+
+          <p>
+            09.00–22.00 WIB.
+          </p>
+
+        </details>
+
+      </section>
+
+
+      <!-- =================================
+           KONTAK
+      ================================== -->
+
+      <section id="kontak" class="kartu">
+
+        <h2>Kontak</h2>
+
+        <p>
+          Jam operasional 09.00–22.00 WIB
+        </p>
+
+        <button
+          id="kontakWa"
+          class="btn"
+          type="button"
+        >
+          WhatsApp Admin
+        </button>
+
+      </section>
+
+    </main>
+
+
+    <!-- =================================
+         FOOTER
+    ================================== -->
+
+    <footer>
+
+      <b>KEDAI SALMAA ♡</b>
+
+      <p>
+        Terima kasih sudaaa jajan gess!
+      </p>
+
+      <p>
+        Crafted with care ✧
+      </p>
+
+      <p>
+        © 2026 Kedai Salmaa. Seluruh Hak Dilindungi
+      </p>
+
+    </footer>
+
+  </div>
+
+
+  <!-- =====================================
+       POPUP DETAIL PRODUK DAN PEMESANAN
+  ====================================== -->
+
+  <dialog id="detail">
+
+    <!-- TOMBOL TUTUP -->
+
+    <button
+      class="tutup"
+      type="button"
+      aria-label="Tutup detail produk"
+    >
+      ✕
+    </button>
+
+
+    <!-- NAMA PRODUK -->
+
+    <h2 id="judul"></h2>
+
+    <p
+      id="info"
+      class="info"
+    ></p>
+
+
+    <!-- PILIHAN PLATFORM, PAKET, DURASI -->
+
+    <div id="pilih"></div>
+
+
+    <!-- JUMLAH PESANAN -->
+
+    <label>
+      Jumlah
+
+      <input
+        id="qty"
+        type="number"
+        min="1"
+        step="1"
+        value="1"
+      >
+    </label>
+
+
+    <!-- PERHITUNGAN HARGA -->
+
+    <p
+      id="hitung"
+      class="total"
+    ></p>
+
+
+    <!-- DATA PELANGGAN -->
+
+    <label>
+      Nama
+
+      <input
+        id="nama"
+        type="text"
+        autocomplete="name"
+        placeholder="Masukkan nama kamu"
+      >
+    </label>
+
+
+    <label>
+      Nomor WhatsApp
+
+      <input
+        id="wa"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="Contoh: 08xxxxxxxxxx"
+      >
+    </label>
+
+
+    <!-- EMAIL KHUSUS CANVA DAN MICROSOFT 365 -->
+
+    <label id="lEmail">
+
+      Email (wajib)
+
+      <input
+        id="email"
+        type="email"
+        autocomplete="email"
+        placeholder="Masukkan email kamu"
+      >
+
+    </label>
+
+
+    <!-- CATATAN PESANAN -->
+
+    <label id="lCatatan">
+
+      Catatan (opsional)
+
+      <input
+        id="catatan"
+        type="text"
+        placeholder="Tulis catatan jika ada"
+      >
+
+    </label>
+
+
+    <!-- METODE PEMBAYARAN -->
+
+    <label>
+
+      Metode pembayaran
+
+      <select id="bayar">
+
+        <option value="">Pilih dulu</option>
+
+        <option value="QRIS">QRIS</option>
+
+        <option value="DANA">DANA</option>
+
+        <option value="ShopeePay">ShopeePay</option>
+
+        <option value="GoPay">GoPay</option>
+
+      </select>
+
+    </label>
+
+
+    <!-- INSTRUKSI PEMBAYARAN -->
+
+    <div id="instruksi"></div>
+
+
+    <!-- BUKTI PEMBAYARAN -->
+
+    <label>
+
+      Siapkan bukti pembayaran
+
+      <input
+        id="bukti"
+        type="file"
+        accept="image/*,.pdf"
+      >
+
+    </label>
+
+
+    <!-- PERSETUJUAN -->
+
+    <label class="cek">
+
+      <input
+        id="setuju"
+        type="checkbox"
+      >
+
+      Saya akan melampirkan bukti ini sendiri
+      di WhatsApp dan sudah membaca keterangan produk.
+
+    </label>
+
+
+    <!-- PESAN VALIDASI -->
+
+    <p
+      id="kurang"
+      class="info"
+      aria-live="polite"
+    ></p>
+
+
+    <!-- TOMBOL KIRIM PESANAN -->
+
+    <button
+      id="kirim"
+      class="btn besar"
+      type="button"
+      disabled
+    >
+      Kirim pesanan ke WhatsApp
+    </button>
+
+  </dialog>
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>
