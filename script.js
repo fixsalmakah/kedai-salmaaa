@@ -1,9 +1,11 @@
+
 // ==================================================
 // KEDAI SALMAAA - CUSTOMER SCRIPT
 // ==================================================
 
 
 // ===== PENGATURAN PEMILIK =====
+
 const ADMIN_WA = "62895622903587";
 const STATUS_MANUAL = "auto";
 
@@ -15,6 +17,7 @@ const NOMOR = {
 
 
 // ===== PENGATURAN DURASI =====
+
 const H1 = "1 hari";
 const H3 = "3 hari";
 const H7 = "7 hari";
@@ -413,6 +416,7 @@ function cariPromo() {
 function validasiVoucher() {
   const kode = $("voucher").value.trim().toLowerCase();
 
+  // Voucher kosong berarti tidak menggunakan voucher.
   if (!kode) {
     return {
       valid: false,
@@ -503,6 +507,7 @@ function detail(p) {
 
   $("voucher").value = "";
   $("hasilVoucher").textContent = "";
+  $("hasilVoucher").className = "";
 
   $("bayar").value = "";
 
@@ -541,7 +546,7 @@ function hitung() {
 
   const hasilVoucher = validasiVoucher();
 
-  // Diskon Rp1.500 satu kali per transaksi.
+  // Diskon hanya satu kali per transaksi.
   const diskon = hasilVoucher.valid
     ? DISKON_VOUCHER
     : 0;
@@ -593,7 +598,9 @@ function update() {
   $("hasilVoucher").className =
     x.hasilVoucher.valid
       ? "voucher-berhasil"
-      : "voucher-gagal";
+      : x.hasilVoucher.pesan
+        ? "voucher-gagal"
+        : "";
 
   const k = [];
 
@@ -689,7 +696,6 @@ function pesan() {
     (x.o ? ` (${x.o})` : "");
 
   const c = $("catatan").value.trim();
-
   const kode = $("voucher").value.trim();
 
   return `*PESANAN KEDAI SALMAAA*
@@ -749,6 +755,8 @@ function tampilkanPromo() {
 
   if (!wadah) return;
 
+  const hari = hariPromo();
+
   wadah.innerHTML = PRODUK_PROMO.map(item => {
     const hargaDiskon = item.harga - DISKON_VOUCHER;
 
@@ -756,9 +764,18 @@ function tampilkanPromo() {
       <article class="promo-item">
         <h3>${item.produk}</h3>
         <p>${item.paket} · ${item.durasi}</p>
-        <p class="harga-normal">${rp(item.harga)}</p>
-        <p class="harga-promo">${rp(hargaDiskon)}</p>
-        <span>Hemat ${rp(DISKON_VOUCHER)}</span>
+        ${
+          hari
+            ? `
+              <p class="harga-normal">${rp(item.harga)}</p>
+              <p class="harga-promo">${rp(hargaDiskon)}</p>
+              <span>Hemat ${rp(DISKON_VOUCHER)}</span>
+            `
+            : `
+              <p class="harga-normal">${rp(item.harga)}</p>
+              <span>Voucher tersedia hari Senin & Kamis</span>
+            `
+        }
       </article>
     `;
   }).join("");
@@ -773,10 +790,8 @@ function tampilkanPopupVoucher() {
   const hari = hariPromo();
   const popup = $("promoPopup");
 
-  if (!popup) return;
-
-  if (!hari) {
-    popup.hidden = true;
+  if (!popup || !hari) {
+    if (popup) popup.hidden = true;
     return;
   }
 
@@ -880,6 +895,9 @@ if ($("grid")) {
 
     window.scrollTo(0, 0);
 
+    tampilkanPromo();
+
+    // Popup hanya diperiksa ketika masuk toko.
     tampilkanPopupVoucher();
   };
 
@@ -949,10 +967,10 @@ if ($("grid")) {
   tampilkanPromo();
   status();
 
+  // Status diperbarui setiap menit.
+  // Popup tidak dipanggil lagi di interval ini.
   setInterval(() => {
     status();
-    tampilkanPopupVoucher();
   }, 60000);
 
 }
-
