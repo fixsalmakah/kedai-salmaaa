@@ -1,4 +1,3 @@
-
 // ==================================================
 // KEDAI SALMAAA - CUSTOMER SCRIPT
 // ==================================================
@@ -88,12 +87,12 @@ const PRODUK = [
 
   ["Amazon Prime Video", "images/prime-video.png", {
     Sharing: d(4000, 8000, 12000),
-    Unlim: s(20000),
+    Anlim: s(20000),
     Privat: s(35000)
   }],
 
   ["Viu", "images/Viu.jpg", {
-    Unlim: d(3000, 6000, 10000, 15000)
+    Anlim: d(3000, 6000, 10000, 15000)
   }],
 
   ["Microsoft 365", "images/ms365.jpeg", {
@@ -108,13 +107,13 @@ const PRODUK = [
 
   ["iQIYI", "images/iqiyi.jpg", {
     Sharing: d(4000, 8000, 10000, 15000),
-    Unlim: s(25000),
+    Anlim: s(25000),
     Privat: s(45000)
   }],
 
   ["WeTV", "images/wetv.jpg", {
     Sharing: d(5000, 7000, 10000, 15000),
-    Unlim: s(25000),
+    Anlim: s(25000),
     Privat: s(40000)
   }],
 
@@ -191,8 +190,10 @@ let O = {};
 let nomor = "";
 
 
-// ===== CEK JAM OPERASIONAL =====
+// ==================================================
+// CEK JAM OPERASIONAL
 // Buka pukul 09.00 sampai sebelum 22.00 WIB.
+// ==================================================
 
 function buka(t = Date.now()) {
   let m = STATUS_MANUAL;
@@ -213,7 +214,9 @@ function buka(t = Date.now()) {
 }
 
 
-// ===== MENGAMBIL PAKET PRODUK =====
+// ==================================================
+// MENGAMBIL PAKET PRODUK
+// ==================================================
 
 const groups = () => {
   if (O.platform) {
@@ -224,7 +227,9 @@ const groups = () => {
 };
 
 
-// ===== MEMBUAT PILIHAN =====
+// ==================================================
+// MEMBUAT PILIHAN
+// ==================================================
 
 function select(id, label, list) {
   return `
@@ -238,7 +243,9 @@ function select(id, label, list) {
 }
 
 
-// ===== MENGISI PILIHAN PAKET =====
+// ==================================================
+// MENGISI PILIHAN PAKET
+// ==================================================
 
 function isiPaket() {
   const paket = $("paket");
@@ -251,7 +258,9 @@ function isiPaket() {
 }
 
 
-// ===== MENGISI PILIHAN DURASI =====
+// ==================================================
+// MENGISI PILIHAN DURASI
+// ==================================================
 
 function isiDurasi() {
   const data = groups()[$("paket").value] || {};
@@ -312,8 +321,6 @@ function detail(p) {
   });
 
   $("bayar").value = "";
-  $("bukti").value = "";
-  $("setuju").checked = false;
 
   $("lEmail").hidden = !O.email;
   $("lCatatan").hidden = !!O.email;
@@ -419,24 +426,6 @@ function update() {
     k.push("Pilih pembayaran.");
   }
 
-  if (!$("bukti").files.length) {
-    k.push("Pilih file bukti pembayaran.");
-  } else {
-    const file = $("bukti").files[0];
-
-    if (!file.type.startsWith("image/")) {
-      k.push("Bukti pembayaran harus berupa gambar.");
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      k.push("Ukuran gambar maksimal 5 MB.");
-    }
-  }
-
-  if (!$("setuju").checked) {
-    k.push("Centang persetujuan.");
-  }
-
   $("kurang").textContent = k.join("\n");
 
   $("kirim").disabled = k.length > 0;
@@ -500,7 +489,7 @@ function pesan() {
 
   const c = $("catatan").value.trim();
 
-  return `*PESANAN KEDAI SALMAA*
+  return `*PESANAN KEDAI SALMAAA*
 --------------------------------
 
 Nomor Pesanan: ${nomor}
@@ -537,7 +526,9 @@ Total pembayaran: ${rp(x.total)}
 Metode pembayaran: ${$("bayar").value}
 
 --------------------------------
-Tolong dicek dan diproses yaa kak, Terima kasih!🍅`;
+Setelah pembayaran, screenshot bukti pembayaran dan kirim ke WhatsApp admin, ya kak.
+
+Tolong dicek dan diproses yaa kak. Terima kasih! 🍅`;
 }
 
 
