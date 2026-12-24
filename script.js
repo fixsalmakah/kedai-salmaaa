@@ -1,5 +1,5 @@
 // ===== PENGATURAN PEMILIK =====
-const ADMIN_WA = "";          // format 628xxxxxxxxxx
+const ADMIN_WA = "";          // format 62895622903587
 const STATUS_MANUAL = "auto"; // "auto" | "open" | "closed" (berlaku untuk semua pengunjung)
 const NOMOR = {DANA:"0895618345140",ShopeePay:"0895622903587",GoPay:"0895622903587"};
 
