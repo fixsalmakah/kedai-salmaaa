@@ -1,0 +1,136 @@
+// ===== PENGATURAN PEMILIK =====
+const ADMIN_WA = "";          // format 628xxxxxxxxxx
+const STATUS_MANUAL = "auto"; // "auto" | "open" | "closed" (berlaku untuk semua pengunjung)
+const NOMOR = {DANA:"0895618345140",ShopeePay:"0895622903587",GoPay:"0895622903587"};
+
+const H1="1 hari",H3="3 hari",H7="7 hari",B="1 bulan";
+const d=(...h)=>Object.fromEntries([H1,H3,H7,B].map((k,i)=>[k,h[i]]).filter(x=>x[1]));
+const s=h=>({[B]:h});
+// [nama, gambar, paket, opsi tambahan]
+const PRODUK=[
+["Netflix","netflix.jpg",{"1U":d(7000,14000,18000,45000),"2U":s(30000),"Semi Privat":s(55000)}],
+["Disney+","disney.jpeg",{Sharing:d(5000,12000,20000,35000)}],
+["Canva Designer","canva.png",{Paket:{...d(3000,5000,7000,12000),"2 bulan":14000,"3 bulan":17000,"4 bulan":20000}},{email:true}],
+["YouTube","youtube.jpeg",{"FAM PLAN":{[B]:12000,"2 bulan":20000},"IN D PLAN":s(20000)},{opsi:["Email Customer","Email Seller"],biaya:{"Email Seller":6000}}],
+["CapCut","capcut.png",{Sharing:{[H7]:18000,[B]:35000},Privat:{[H7]:26000,[B]:48000}},{info:"Laptop wajib tag Privat."}],
+["Amazon Prime Video","prime-video.png",{Sharing:d(4000,8000,12000),Unlim:s(20000),Privat:s(35000)}],
+["Viu","Viu.jpg",{Unlim:d(3000,6000,10000,15000)}],
+["Microsoft 365","ms365.jpeg",{"FAM PLAN":s(15000)},{email:true}],
+["GPT Plus","gpt.jpg",{"Sharing 5U":d(15000,20000,30000,55000)}],
+["iQIYI","iqiyi.jpg",{Sharing:d(4000,8000,10000,15000),Unlim:s(25000),Privat:s(45000)}],
+["WeTV","wetv.jpg",{Sharing:d(5000,7000,10000,15000),Unlim:s(25000),Privat:s(40000)}],
+["Loklok","loklok.png",{Basic:s(25000),Standar:s(30000)},{info:"Basic tidak bisa digunakan di TV.\nStandar bisa digunakan di TV."}],
+["Spotify","spotify.jpeg",{"FAM PLAN":s(25000)},{opsi:["ACC Seller","ACC Customer"],info:"Jika menggunakan ACC Customer, terdapat risiko replace. Followers dan data lainnya bisa hilang, tetapi playlist tetap aman.\nUntuk menghindari replace, akun/email pelanggan tidak boleh pernah menggunakan Premium sebelumnya."}],
+["HBO Max","hbomax.jpg",{"Sharing Ultimate":s(25000)}],
+["Bstation","bstation.jpeg",{Sharing:s(15000),Privat:s(43000)}],
+["PicsArt","picsart.jpeg",{Sharing:s(15000),Privat:s(25000)}],
+["Youku","youku.png",{Sharing:s(15000)}],
+["Vidio Platinum","vidio.png",null,{platform:{
+ MOBILE:{Private:d(10000,15000,20000,38000),"Sharing (2U)":s(28000)},
+ "ALL DEVICE":{Private:d(14000,21000,32000,56000),"Sharing (2U)":s(35000)}},
+ info:"Garansi backfree.\nDeact = nogar.\nLimit screen 1 device."}]
+];
+
+const $=id=>document.getElementById(id);
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+const wib=(t=Date.now())=>new Date(t+7*36e5); // baca dengan getUTC*
+const dua=n=>String(n).padStart(2,"0");
+function buka(t){
+ let m=STATUS_MANUAL;
+ try{if(m==="auto")m=localStorage.getItem("ks_status")||"auto"}catch(e){}
+ if(m!=="auto")return m==="open";
+ const j=wib(t).getUTCHours();return j>=9&&j<22;
+}
+let P,O,nomor;
+const groups=()=>O.platform?O.platform[$("platform").value]:P[2];
+function select(id,label,list){return `<label>${label}<select id="${id}">${list.map(x=>`<option>${x}</option>`).join("")}</select></label>`}
+function isiPaket(){$("paket").innerHTML=Object.keys(groups()).map(x=>`<option>${x}</option>`).join("");isiDurasi()}
+function isiDurasi(){$("durasi").innerHTML=Object.keys(groups()[$("paket").value]).map(x=>`<option>${x}</option>`).join("")}
+function detail(p){
+ P=p;O=p[3]||{};
+ const t=wib();nomor="KS-"+String(t.getUTCFullYear()).slice(2)+dua(t.getUTCMonth()+1)+dua(t.getUTCDate())+Math.floor(1e5+Math.random()*9e5);
+ $("judul").textContent=p[0];$("info").textContent=O.info||"";
+ $("pilih").innerHTML=(O.platform?select("platform","Platform",Object.keys(O.platform)):"")+select("paket","Paket",[])+select("durasi","Durasi",[])+(O.opsi?select("opsi","Pilihan",O.opsi):"");
+ isiPaket();
+ if(O.platform)$("platform").onchange=()=>{isiPaket();update()};
+ $("paket").onchange=()=>{isiDurasi();update()};
+ ["qty","nama","wa","email","catatan"].forEach(i=>$(i).value=i==="qty"?1:"");
+ $("bayar").value="";$("bukti").value="";$("setuju").checked=false;
+ $("lEmail").hidden=!O.email;$("lCatatan").hidden=!!O.email;
+ bayar();update();$("detail").showModal();
+}
+function hitung(){
+ const q=Number($("qty").value),h=groups()[$("paket").value][$("durasi").value],o=O.opsi?$("opsi").value:"";
+ const b=(O.biaya&&O.biaya[o]||0)*q;
+ return{q,h,o,b,total:h*q+b,ok:Number.isInteger(q)&&q>0};
+}
+function update(){
+ const x=hitung();
+ $("hitung").textContent=x.ok?`Harga satuan: ${rp(x.h)}${x.b?`\nBiaya Email Seller: ${rp(x.b)}`:""}\nTotal: ${rp(x.total)}`:"Jumlah harus angka bulat minimal 1.";
+ const k=[];
+ if(!buka())k.push("Kedai sedang tutup, buka lagi pukul 09.00 WIB.");
+ if(!ADMIN_WA)k.push("Nomor admin belum diatur.");
+ if(!x.ok)k.push("Isi jumlah.");
+ if(!$("nama").value.trim())k.push("Isi nama.");
+ if(!/^(\+?62|0)8\d{7,12}$/.test($("wa").value.replace(/[\s-]/g,"")))k.push("Isi nomor WhatsApp yang benar.");
+ if(O.email&&!($("email").value&&$("email").checkValidity()))k.push("Isi email yang benar.");
+ if(!$("bayar").value)k.push("Pilih pembayaran.");
+ if(!$("bukti").files.length)k.push("Pilih file bukti.");
+ if(!$("setuju").checked)k.push("Centang persetujuan.");
+ $("kurang").textContent=k.join("\n");$("kirim").disabled=k.length>0;
+}
+function bayar(){
+ const m=$("bayar").value;
+ $("instruksi").innerHTML=!m?"":m==="QRIS"?'<p>Scan QRIS ini, bayar sesuai total.</p><img src="QRIS.jpg" alt="QRIS">':`<p>Transfer sesuai total ke ${m}: <b>${NOMOR[m]}</b></p>`;
+}
+function pesan(){
+ const x=hitung(),t=wib();
+ const tgl=`${dua(t.getUTCDate())}/${dua(t.getUTCMonth()+1)}/${t.getUTCFullYear()}, ${dua(t.getUTCHours())}.${dua(t.getUTCMinutes())}.${dua(t.getUTCSeconds())} WIB`;
+ const paket=[O.platform&&$("platform").value,$("paket").value!=="Paket"&&$("paket").value,$("durasi").value].filter(Boolean).join(" - ")+(x.o?` (${x.o})`:"");
+ const c=$("catatan").value.trim();
+ return `PESANAN KEDAI SALMAA
+
+Nomor Pesanan: ${nomor}
+Tanggal: ${tgl}
+
+DATA PELANGGAN
+Nama: ${$("nama").value.trim()}
+WhatsApp: ${$("wa").value.trim()}${O.email?`\nEmail: ${$("email").value.trim()}`:""}${!O.email&&c?`\nCatatan: ${c}`:""}
+
+DETAIL PESANAN
+Produk: ${P[0]}
+Paket: ${paket}
+
+Jumlah: ${x.q}
+Harga satuan: ${rp(x.h)}
+Total pembayaran: ${rp(x.total)}
+
+Metode pembayaran: ${$("bayar").value}
+
+---
+
+Tolong dicek dan diproses yaa kak, Terima kasih!🍅`;
+}
+function status(){
+ const o=buka();
+ $("status").textContent=o?"🟢 OPEN":STATUS_MANUAL==="closed"?"🔴 CLOSED, menunggu dibuka admin":"🔴 CLOSED, buka lagi pukul 09.00 WIB";
+ document.querySelectorAll(".produk button").forEach(b=>b.textContent=o?"Lihat detail":"Lihat detail (tutup)");
+ if($("detail").open)update();
+}
+if($("grid")){
+ PRODUK.forEach(p=>{
+  const c=document.createElement("article");c.className="produk";
+  c.innerHTML=`<img src="${p[1]}" alt="Logo ${p[0]}"><h3>${p[0]}</h3><button class="btn">Lihat detail</button>`;
+  c.querySelector("img").onerror=()=>c.remove(); // tanpa gambar = tidak ditampilkan
+  c.querySelector("button").onclick=()=>detail(p);
+  $("grid").append(c);
+ });
+ $("buka").onclick=()=>{$("welcome").hidden=true;$("toko").hidden=false;scrollTo(0,0)};
+ $("detail").addEventListener("input",update);
+ $("detail").addEventListener("change",e=>{if(e.target.id==="bayar")bayar();update()});
+ document.querySelector(".tutup").onclick=()=>$("detail").close();
+ $("kirim").onclick=()=>{update();if(!$("kirim").disabled)window.open(`https://wa.me/${ADMIN_WA}?text=${encodeURIComponent(pesan())}`,"_blank")};
+ $("kontakWa").disabled=!ADMIN_WA;if(!ADMIN_WA)$("kontakWa").textContent="Nomor admin belum diatur";
+ $("kontakWa").onclick=()=>window.open("https://wa.me/"+ADMIN_WA,"_blank");
+ status();setInterval(status,15000);
+}

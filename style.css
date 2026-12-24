@@ -1,0 +1,35 @@
+:root{--m:#D12D38;--k:#F8DC62;--b:#40AFD0;--o:#F2A73F;--h:#87B946}
+*{box-sizing:border-box}html{scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;font:500 16px/1.6 Nunito,sans-serif;color:#4a1a1e;background:repeating-linear-gradient(90deg,#fff8d6 0 28px,var(--k) 28px 56px)}
+h1,h2,summary,.btn{font-family:Fredoka,sans-serif;color:var(--m);line-height:1.2}
+img{max-width:100%}
+.btn{display:inline-block;border:3px solid #fff;border-radius:40px;background:var(--m);color:#fff;padding:10px 22px;font-size:1rem;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 var(--o);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{background:#aaa;box-shadow:none;cursor:not-allowed;transform:none}
+.besar{font-size:1.3rem;width:100%;max-width:320px}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#welcome{min-height:100vh;text-align:center;padding:16px;animation:masuk .6s}
+#welcome img{width:100%;max-width:800px;border-radius:24px}
+.pintu{max-width:420px;margin:16px auto;padding:28px;background:#fff;border:8px solid var(--m);border-radius:200px 200px 20px 20px}
+#toko{animation:masuk .5s}@keyframes masuk{from{opacity:0;transform:scale(.97)}}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--m)}
+nav a{white-space:nowrap;color:var(--m);background:var(--k);border-radius:20px;padding:4px 14px;font-weight:800;text-decoration:none;margin:auto}
+main{max-width:900px;margin:auto;padding:12px}
+section{scroll-margin-top:64px;margin-bottom:28px}
+.kartu,#home,details{background:#fff;border-radius:22px;padding:16px;border:3px solid var(--m)}
+.banner{width:100%;border-radius:16px}
+.profil{display:flex;gap:12px;align-items:center}.profil img{width:80px;height:80px;border-radius:50%;object-fit:cover;border:4px solid var(--k)}.profil h1{margin:0}
+.bio{white-space:pre-wrap;overflow-wrap:anywhere}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}
+.produk{background:#fff;border-radius:22px;border:3px solid var(--m);padding:12px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.produk img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:14px}.produk h3{margin:0;flex:1;font-family:Fredoka}
+.stamp{font-size:1.5rem;filter:grayscale(1);opacity:.5}
+details{margin-bottom:8px}summary{cursor:pointer;font-size:1.1rem}
+footer{background:var(--m);color:#fff;text-align:center;padding:24px}footer p{margin:4px}
+dialog{width:min(94vw,460px);border:4px solid var(--m);border-radius:22px;padding:18px}
+dialog::backdrop{background:#4a1a1eaa}
+label{display:block;font-weight:800;margin:10px 0}
+input:not([type=checkbox]),select,textarea{display:block;width:100%;padding:9px;border:2px solid var(--o);border-radius:12px;font:inherit}
+.tutup{float:right;border:0;background:var(--k);border-radius:50%;width:34px;height:34px;cursor:pointer}
+.info{white-space:pre-line;color:var(--m)}.total{background:var(--k);border-radius:12px;padding:10px;font-weight:800;white-space:pre-line}
+#instruksi img{display:block;margin:auto;max-height:380px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
