@@ -1,515 +1,404 @@
 
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+  <meta name="theme-color" content="#fff1f5">
+  <meta name="description" content="Kedai Salmaaa menyediakan berbagai aplikasi premium dengan harga terjangkau.">
   <title>Kedai Salmaaa</title>
-
-  <meta
-    name="description"
-    content="Selamat datang di Kedai Salmaaa! Temukan berbagai aplikasi premium dengan harga terjangkau."
-  >
-
-  <meta name="theme-color" content="#D12D38">
-
-  <!-- GOOGLE FONTS -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;800&display=swap"
-    rel="stylesheet"
-  >
-
-  <!-- CSS WEBSITE -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- =====================================
-       HALAMAN PEMBUKA / WELCOME
-  ====================================== -->
-
+  <!-- HALAMAN PEMBUKA -->
   <section id="welcome">
-
     <div class="pintu">
+      <div class="welcome-dekorasi">♡ ✿ ♡</div>
 
-      <div class="welcome-dekorasi">
-        <span>🎀</span>
-        <span>🍓</span>
-        <span>🌷</span>
-      </div>
-
-      <p class="welcome-sapaan">
-        HALO KAK, MAU JAJAN APA HARI INI?
-      </p>
-
-      <h1>Kedai Salmaaa</h1>
+      <p class="welcome-sapaan">Halo kak, mau jajan apa hari ini?</p>
 
       <p class="welcome-deskripsi">
-        Temukan aplikasi premium favoritmu
-        dengan harga yang bersahabat ♡
+        Selamat datang di Kedai Salmaaa!
+        Temukan aplikasi favoritmu dengan harga ramah di kantong.
       </p>
 
-      <!-- TRUST SIGNS -->
       <div class="trust-signs">
-
-        <span class="trust-item">
-          ♡ Trusted Since 2023
-        </span>
-
-        <span class="trust-item">
-          ⚡ Fast Response
-        </span>
-
-        <span class="trust-item">
-          🛡️ Bergaransi
-        </span>
-
+        <div class="trust-item">✿ Trusted Since 2023</div>
+        <div class="trust-item">♡ Fast Response</div>
+        <div class="trust-item">✧ Bergaransi</div>
       </div>
 
-      <div class="welcome-ilustrasi">
-        🍓 ♡ 🧸
-      </div>
+      <div class="welcome-ilustrasi">୨୧</div>
 
-      <button
-        id="buka"
-        class="btn besar"
-        type="button"
-      >
-        Masuk ke Kedai →
+      <button id="buka" class="btn" type="button">
+        Masuk ke Kedai
       </button>
 
-      <p class="welcome-footer">
-        Made with love by Kedai Salmaaa ♡
-      </p>
-
+      <p class="welcome-footer">Thank you for visiting ♡</p>
     </div>
-
   </section>
 
 
-  <!-- =====================================
-       HALAMAN UTAMA TOKO
-  ====================================== -->
-
+  <!-- HALAMAN UTAMA -->
   <div id="toko" hidden>
 
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <img src="images/profil.jpg" alt="Kedai Salmaaa" class="profil">
+        <div>
+          <h1>Kedai Salmaaa</h1>
+          <p>Jajan aplikasi premium jadi lebih mudah ♡</p>
+        </div>
+      </div>
+
+      <p id="status" class="status">Memeriksa status kedai...</p>
+    </header>
+
+
     <!-- NAVIGASI -->
-
-    <nav aria-label="Navigasi utama">
-
+    <nav>
       <a href="#home">Home</a>
-
       <a href="#katalog">Katalog</a>
-
+      <a href="#promo">Promo</a>
       <a href="#testimoni">Testimoni</a>
-
       <a href="#loyalitas">Loyalty Card</a>
-
       <a href="#faq">FAQ</a>
-
       <a href="#kontak">Kontak</a>
-
     </nav>
 
 
     <main>
 
-      <!-- =================================
-           HOME
-      ================================== -->
-
-      <section id="home">
-
-        <img
-          class="banner"
-          src="images/header.jpg"
-          alt="Banner Kedai Salmaaa"
-        >
-
-        <div class="profil">
-
-          <img
-            src="images/profil.jpg"
-            alt="Logo Kedai Salmaaa"
-          >
-
-          <div>
-
-            <h1>Kedai Salmaaa</h1>
-
-            <b id="status"></b>
-
-          </div>
-
+      <!-- HOME -->
+      <section id="home" class="bagian">
+        <div class="banner">
+          <img src="images/header.jpg" alt="Kedai Salmaaa">
         </div>
 
-        <p class="bio">
-          🚌🧀 ga‌a‌d‌a energi 🥨 ⊹ છ b‌U‌at ngeluh 🧩 ⋮
-          seⓂ️ua my e‌n‌e‌rgi gue ꒰ 🍅✋ kepake 🍓 𓈈
-          buat menjajakan 𓏲 🫕 dagangan ╭╯
-          m‌a‌n‌t‌a‌p ☀️ ini ◌ ↷ 24/7 🍄🐤 ໒꒱
+        <div class="intro">
+          <h2>Welcome to Kedai Salmaaa!</h2>
+          <p>
+            Cari aplikasi premium kesukaanmu?
+            Yuk, cek katalog kami dan temukan paket yang cocok buat kamu.
+          </p>
+        </div>
+      </section>
+
+
+      <!-- KATALOG -->
+      <section id="katalog" class="bagian">
+        <h2>Katalog Produk</h2>
+        <p class="subjudul">
+          Pilih aplikasi dan paket yang kamu inginkan.
         </p>
 
+        <div id="grid" class="grid-produk"></div>
       </section>
 
 
-      <!-- =================================
-           KATALOG PRODUK
-      ================================== -->
+      <!-- PROMO -->
+      <section id="promo" class="bagian">
+        <div class="promo-heading">
+          <span>✿ PROMO SPESIAL ✿</span>
+          <h2>Voucher Senin & Kamis</h2>
+          <p>
+            Ada potongan Rp1.500 untuk produk dan durasi pilihan.
+            Klaim voucher saat hari promo berlangsung!
+          </p>
+        </div>
 
-      <section id="katalog">
+        <div id="promoList" class="promo-list"></div>
 
-        <h2>Katalog 🍎</h2>
-
-        <!-- PRODUK DIBUAT OTOMATIS OLEH SCRIPT.JS -->
-
-        <div id="grid"></div>
-
+        <p class="promo-keterangan">
+          Voucher hanya berlaku pada hari Senin dan Kamis.
+          Satu voucher berlaku untuk satu transaksi.
+        </p>
       </section>
 
 
-      <!-- =================================
-           TESTIMONI
-      ================================== -->
-
-      <section id="testimoni" class="kartu">
-
+      <!-- TESTIMONI -->
+      <section id="testimoni" class="bagian">
         <h2>Testimoni</h2>
-
         <p>
-          Bukti transaksi ada di kanal Telegram
-          Salma proof 🪷
+          Terima kasih sudah belanja dan mempercayakan kebutuhan aplikasi
+          premium kamu di Kedai Salmaaa.
         </p>
-
-        <a
-          class="btn"
-          href="https://t.me/slmaarchive"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Buka Salma proof
-        </a>
-
       </section>
 
 
-      <!-- =================================
-           LOYALTY CARD
-      ================================== -->
-
-      <section id="loyalitas" class="kartu">
-
+      <!-- LOYALTY CARD -->
+      <section id="loyalitas" class="bagian">
         <h2>Loyalty Card</h2>
 
         <img
-          class="loyalty-image"
           src="images/Loyaltycard.jpg"
           alt="Loyalty Card Kedai Salmaaa"
-          loading="lazy"
+          class="loyalty-image"
         >
 
         <p>
           Belanja minimal Rp15.000 dapat 1 stamp.
-          Kalau sudah terkumpul 10 stamp, kamu bisa
-          menukarkannya dengan 1 aplikasi premium
-          gratis dari Kedai Salmaaa! 🎁
+          Kalau sudah terkumpul 10 stamp, kamu bisa menukarkannya
+          dengan 1 aplikasi premium gratis dari Kedai Salmaaa! 🎁
         </p>
 
         <p>
-          Makasih sudah terus belanja dan dukung
-          Kedai Salmaaa. Senang banget bisa jadi
-          tempat jajan aplikasi favoritmu! ❤️
+          Makasih sudah terus belanja dan dukung Kedai Salmaaa.
+          Senang banget bisa jadi tempat jajan aplikasi favoritmu! ❤️
         </p>
 
-        <p class="info">
-          Stamp diberikan setelah admin memeriksa
-          transaksimu. Kalau sudah punya 10 stamp
-          dan mau menukarkannya, langsung hubungi admin ya!
+        <p class="catatan">
+          Stamp diberikan setelah admin memeriksa transaksimu.
+          Kalau sudah punya 10 stamp dan mau menukarkannya,
+          langsung hubungi admin ya!
         </p>
-
       </section>
 
 
-      <!-- =================================
-           FAQ
-      ================================== -->
-
-      <section id="faq">
-
-        <h2>FAQ</h2>
+      <!-- FAQ -->
+      <section id="faq" class="bagian">
+        <h2>Frequently Asked Questions</h2>
 
         <details>
-
           <summary>Bagaimana cara memesan?</summary>
-
           <p>
-            Pilih produk, isi data, bayar,
-            lalu kirim pesanan lewat WhatsApp.
+            Pilih produk, tentukan paket dan durasi, isi data pemesanan,
+            lalu tekan tombol pesan melalui WhatsApp.
           </p>
-
         </details>
-
 
         <details>
-
-          <summary>
-            Bagaimana cara mengirim bukti pembayaran?
-          </summary>
-
+          <summary>Bagaimana cara melakukan pembayaran?</summary>
           <p>
-            Screenshot bukti pembayaran dan kirim
-            langsung ke WhatsApp admin setelah
-            melakukan pembayaran.
+            Pilih metode pembayaran yang tersedia dan lakukan pembayaran
+            sesuai total pesanan.
           </p>
-
         </details>
-
 
         <details>
-
-          <summary>Kapan kedai buka?</summary>
-
+          <summary>Bagaimana cara mengirim bukti pembayaran?</summary>
           <p>
-            09.00–22.00 WIB.
+            Setelah melakukan pembayaran, screenshot bukti pembayaran
+            dan kirim langsung ke WhatsApp admin, ya kak!
           </p>
-
         </details>
 
+        <details>
+          <summary>Kapan pesanan diproses?</summary>
+          <p>
+            Pesanan akan diproses setelah admin memeriksa pembayaran.
+          </p>
+        </details>
+
+        <details>
+          <summary>Bagaimana cara menggunakan voucher?</summary>
+          <p>
+            Klaim kode voucher saat hari promo berlangsung.
+            Masukkan kode tersebut pada kolom voucher di halaman pemesanan.
+            Voucher hanya berlaku untuk produk dan durasi yang sedang promo.
+          </p>
+        </details>
       </section>
 
 
-      <!-- =================================
-           KONTAK
-      ================================== -->
-
-      <section id="kontak" class="kartu">
-
-        <h2>Kontak</h2>
+      <!-- KONTAK -->
+      <section id="kontak" class="bagian">
+        <h2>Hubungi Kami</h2>
 
         <p>
-          Jam operasional 09.00–22.00 WIB
+          Ada pertanyaan atau ingin menukarkan stamp?
+          Silakan hubungi admin Kedai Salmaaa.
         </p>
 
-        <button
-          id="kontakWa"
-          class="btn"
-          type="button"
-        >
-          WhatsApp Admin
+        <button id="kontakWa" class="btn" type="button">
+          Chat WhatsApp Admin
         </button>
-
       </section>
 
     </main>
 
 
-    <!-- =================================
-         FOOTER
-    ================================== -->
-
+    <!-- FOOTER -->
     <footer>
-
-      <b>KEDAI SALMAA ♡</b>
-
-      <p>
-        Terima kasih sudaaa jajan gess!
-      </p>
-
-      <p>
-        Crafted with care ✧
-      </p>
-
-      <p>
-        © 2026 Kedai Salmaa. Seluruh Hak Dilindungi
-      </p>
-
+      <p>© 2026 Kedai Salmaaa</p>
+      <p>Thank you for shopping with us ♡</p>
     </footer>
 
   </div>
 
 
-  <!-- =====================================
-       POPUP DETAIL PRODUK DAN PEMESANAN
-  ====================================== -->
+  <!-- POPUP VOUCHER -->
+  <div id="promoPopup" class="promo-popup" hidden>
+    <div class="promo-popup-content">
 
+      <button
+        id="tutupPromo"
+        class="tutup-promo"
+        type="button"
+        aria-label="Tutup popup"
+      >×</button>
+
+      <div class="promo-popup-dekorasi">✿ ♡ ✿</div>
+
+      <p class="promo-label">SPECIAL PROMO</p>
+
+      <h2 id="namaVoucher">Voucher Senin</h2>
+
+      <p>
+        Ada potongan harga Rp1.500 untuk produk pilihan.
+        Yuk, klaim voucher kamu!
+      </p>
+
+      <div class="kode-voucher">
+        <span id="kodePromo">slmayipyip</span>
+      </div>
+
+      <button id="klaimVoucher" class="btn" type="button">
+        Klaim Voucher
+      </button>
+
+      <button id="salinVoucher" class="btn btn-sekunder" type="button">
+        Salin Kode Voucher
+      </button>
+
+      <p id="klaimHasil" hidden></p>
+
+      <p class="promo-popup-note">
+        Berlaku khusus hari Senin dan Kamis sesuai voucher yang tersedia.
+      </p>
+
+    </div>
+  </div>
+
+
+  <!-- DIALOG DETAIL PRODUK -->
   <dialog id="detail">
 
-    <!-- TOMBOL TUTUP -->
+    <div class="detail-box">
 
-    <button
-      class="tutup"
-      type="button"
-      aria-label="Tutup detail produk"
-    >
-      ✕
-    </button>
+      <button class="tutup" type="button" aria-label="Tutup">
+        ×
+      </button>
 
+      <h2 id="judul">Nama Produk</h2>
 
-    <!-- NAMA PRODUK -->
+      <p id="info"></p>
 
-    <h2 id="judul"></h2>
+      <div id="pilih"></div>
 
-    <p
-      id="info"
-      class="info"
-    ></p>
+      <label>
+        Jumlah
+        <input
+          id="qty"
+          type="number"
+          min="1"
+          step="1"
+          value="1"
+        >
+      </label>
 
-
-    <!-- PILIHAN PLATFORM, PAKET, DURASI -->
-
-    <div id="pilih"></div>
-
-
-    <!-- JUMLAH PESANAN -->
-
-    <label>
-      Jumlah
-
-      <input
-        id="qty"
-        type="number"
-        min="1"
-        step="1"
-        value="1"
-      >
-    </label>
+      <pre id="hitung"></pre>
 
 
-    <!-- PERHITUNGAN HARGA -->
+      <!-- DATA PEMBELI -->
+      <h3>Data Pembeli</h3>
 
-    <p
-      id="hitung"
-      class="total"
-    ></p>
+      <label>
+        Nama
+        <input
+          id="nama"
+          type="text"
+          placeholder="Nama kamu"
+          required
+        >
+      </label>
 
+      <label>
+        Nomor WhatsApp
+        <input
+          id="wa"
+          type="tel"
+          placeholder="08xxxxxxxxxx"
+          required
+        >
+      </label>
 
-    <!-- DATA PELANGGAN -->
+      <label id="lEmail" hidden>
+        Email
+        <input
+          id="email"
+          type="email"
+          placeholder="Email aktif"
+        >
+      </label>
 
-    <label>
-      Nama
-
-      <input
-        id="nama"
-        type="text"
-        autocomplete="name"
-        placeholder="Masukkan nama kamu"
-      >
-    </label>
-
-
-    <label>
-      Nomor WhatsApp
-
-      <input
-        id="wa"
-        type="tel"
-        inputmode="tel"
-        autocomplete="tel"
-        placeholder="Contoh: 08xxxxxxxxxx"
-      >
-    </label>
-
-
-    <!-- EMAIL KHUSUS CANVA DAN MICROSOFT 365 -->
-
-    <label id="lEmail">
-
-      Email (wajib)
-
-      <input
-        id="email"
-        type="email"
-        autocomplete="email"
-        placeholder="Masukkan email kamu"
-      >
-
-    </label>
+      <label id="lCatatan">
+        Catatan
+        <textarea
+          id="catatan"
+          placeholder="Catatan tambahan (opsional)"
+        ></textarea>
+      </label>
 
 
-    <!-- CATATAN PESANAN -->
+      <!-- VOUCHER -->
+      <div class="voucher-form">
+        <h3>Punya Voucher?</h3>
 
-    <label id="lCatatan">
+        <p>
+          Masukkan kode voucher Senin atau Kamis jika tersedia.
+        </p>
 
-      Catatan (opsional)
+        <label>
+          Kode Voucher
+          <input
+            id="voucher"
+            type="text"
+            placeholder="Masukkan kode voucher"
+            autocomplete="off"
+          >
+        </label>
 
-      <input
-        id="catatan"
-        type="text"
-        placeholder="Tulis catatan jika ada"
-      >
-
-    </label>
-
-
-    <!-- METODE PEMBAYARAN -->
-
-    <label>
-
-      Metode pembayaran
-
-      <select id="bayar">
-
-        <option value="">Pilih dulu</option>
-
-        <option value="QRIS">QRIS</option>
-
-        <option value="DANA">DANA</option>
-
-        <option value="ShopeePay">ShopeePay</option>
-
-        <option value="GoPay">GoPay</option>
-
-      </select>
-
-    </label>
+        <p id="hasilVoucher" aria-live="polite"></p>
+      </div>
 
 
-    <!-- INSTRUKSI PEMBAYARAN -->
+      <!-- PEMBAYARAN -->
+      <h3>Pembayaran</h3>
 
-    <div id="instruksi"></div>
+      <label>
+        Metode Pembayaran
+        <select id="bayar">
+          <option value="">Pilih pembayaran</option>
+          <option value="DANA">DANA</option>
+          <option value="ShopeePay">ShopeePay</option>
+          <option value="GoPay">GoPay</option>
+          <option value="QRIS">QRIS</option>
+        </select>
+      </label>
 
+      <div id="instruksi" class="instruksi"></div>
 
-    <!-- CATATAN BUKTI PEMBAYARAN -->
+      <p class="catatan-pembayaran">
+        💗 Setelah melakukan pembayaran, screenshot bukti pembayaran
+        dan kirim ke WhatsApp admin, ya kak!
+      </p>
 
-    <p class="catatan-pembayaran">
-      💗 Setelah melakukan pembayaran, screenshot
-      bukti pembayaran dan kirim ke WhatsApp admin,
-      ya kak!
-    </p>
+      <p id="kurang" class="peringatan" aria-live="polite"></p>
 
+      <button id="kirim" class="btn" type="button" disabled>
+        Pesan via WhatsApp
+      </button>
 
-    <!-- PESAN VALIDASI -->
-
-    <p
-      id="kurang"
-      class="info"
-      aria-live="polite"
-    ></p>
-
-
-    <!-- TOMBOL KIRIM PESANAN -->
-
-    <button
-      id="kirim"
-      class="btn besar"
-      type="button"
-      disabled
-    >
-      Kirim pesanan ke WhatsApp
-    </button>
+    </div>
 
   </dialog>
 
 
-  <!-- =====================================
-       JAVASCRIPT
-  ====================================== -->
-
   <script src="script.js"></script>
 
 </body>
-
 </html>
