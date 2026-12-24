@@ -1,4 +1,3 @@
-
 // ==================================================
 // KEDAI SALMAAA - CUSTOMER SCRIPT
 // ==================================================
@@ -53,54 +52,14 @@ const VOUCHER = {
 };
 
 const PRODUK_PROMO = [
-  {
-    produk: "Netflix",
-    paket: "1U",
-    durasi: B,
-    harga: 45000
-  },
-  {
-    produk: "Netflix",
-    paket: "Semi Privat",
-    durasi: B,
-    harga: 55000
-  },
-  {
-    produk: "Canva Designer",
-    paket: "Paket",
-    durasi: B,
-    harga: 12000
-  },
-  {
-    produk: "Microsoft 365",
-    paket: "Famplan",
-    durasi: B,
-    harga: 15000
-  },
-  {
-    produk: "Viu",
-    paket: "Anlim",
-    durasi: B,
-    harga: 15000
-  },
-  {
-    produk: "GPT Plus",
-    paket: "Sharing 5U",
-    durasi: B,
-    harga: 55000
-  },
-  {
-    produk: "CapCut",
-    paket: "Sharing",
-    durasi: B,
-    harga: 35000
-  },
-  {
-    produk: "Disney+",
-    paket: "Sharing",
-    durasi: B,
-    harga: 35000
-  }
+  { produk: "Netflix", paket: "1U", durasi: B, harga: 45000 },
+  { produk: "Netflix", paket: "Semi Privat", durasi: B, harga: 55000 },
+  { produk: "Canva Designer", paket: "Paket", durasi: B, harga: 12000 },
+  { produk: "Microsoft 365", paket: "Famplan", durasi: B, harga: 15000 },
+  { produk: "Viu", paket: "Anlim", durasi: B, harga: 15000 },
+  { produk: "GPT Plus", paket: "Sharing 5U", durasi: B, harga: 55000 },
+  { produk: "CapCut", paket: "Sharing", durasi: B, harga: 35000 },
+  { produk: "Disney+", paket: "Sharing", durasi: B, harga: 35000 }
 ];
 
 
@@ -315,21 +274,28 @@ function hariPromo() {
 
 
 // ==================================================
-// CEK JAM OPERASIONAL
+// STATUS OPERASIONAL KEDAI
 // ==================================================
 
-function buka() {
+function statusManual() {
   let m = STATUS_MANUAL;
 
   try {
     if (m === "auto") {
       m = localStorage.getItem("ks_status") || "auto";
     }
-  } catch (e) {}
-
-  if (m !== "auto") {
-    return m === "open";
+  } catch (e) {
+    m = "auto";
   }
+
+  return m;
+}
+
+function buka() {
+  const manual = statusManual();
+
+  if (manual === "open") return true;
+  if (manual === "closed") return false;
 
   const jam = jamWIB();
 
@@ -416,12 +382,8 @@ function cariPromo() {
 function validasiVoucher() {
   const kode = $("voucher").value.trim().toLowerCase();
 
-  // Voucher kosong berarti tidak menggunakan voucher.
   if (!kode) {
-    return {
-      valid: false,
-      pesan: ""
-    };
+    return { valid: false, pesan: "" };
   }
 
   const hari = hariPromo();
@@ -541,12 +503,10 @@ function hitung() {
     (O.biaya && O.biaya[o]) || 0;
 
   const biayaTambahan = biayaSatuan * q;
-
   const subtotal = (h || 0) * q + biayaTambahan;
 
   const hasilVoucher = validasiVoucher();
 
-  // Diskon hanya satu kali per transaksi.
   const diskon = hasilVoucher.valid
     ? DISKON_VOUCHER
     : 0;
@@ -641,7 +601,6 @@ function update() {
   }
 
   $("kurang").textContent = k.join("\n");
-
   $("kirim").disabled = k.length > 0;
 }
 
@@ -841,10 +800,11 @@ function tutupPopupVoucher() {
 
 function status() {
   const o = buka();
+  const manual = statusManual();
 
   $("status").textContent = o
     ? "🟢 OPEN"
-    : STATUS_MANUAL === "closed"
+    : manual === "closed"
       ? "🔴 CLOSED, menunggu dibuka admin"
       : "🔴 CLOSED, buka lagi pukul 09.00 WIB";
 
@@ -896,9 +856,9 @@ if ($("grid")) {
     window.scrollTo(0, 0);
 
     tampilkanPromo();
-
-    // Popup hanya diperiksa ketika masuk toko.
     tampilkanPopupVoucher();
+
+    status();
   };
 
 
@@ -967,8 +927,6 @@ if ($("grid")) {
   tampilkanPromo();
   status();
 
-  // Status diperbarui setiap menit.
-  // Popup tidak dipanggil lagi di interval ini.
   setInterval(() => {
     status();
   }, 60000);
