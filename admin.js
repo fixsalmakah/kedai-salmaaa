@@ -56,9 +56,7 @@ const simpan = () => {
   try {
     localStorage.setItem("ks_order", JSON.stringify(data));
     localStorage.setItem("ks_tukar", JSON.stringify(tukar));
-
     render();
-
   } catch (e) {
     alert("Penyimpanan gagal. Periksa ruang penyimpanan browser.");
   }
@@ -77,7 +75,6 @@ const pilih = (daftar, nilai, callback) => {
   });
 
   select.value = nilai;
-
   select.onchange = () => callback(select.value);
 
   return select;
@@ -128,7 +125,6 @@ function bacaTotal(teks) {
   if (!cocok) return null;
 
   const angka = cocok[1].replace(/[.,]/g, "");
-
   const total = Number(angka);
 
   return Number.isSafeInteger(total) && total > 0
@@ -142,20 +138,15 @@ function bacaTotal(teks) {
 ========================================= */
 
 $("tambah").onclick = () => {
-
   const teks = $("teks").value.trim();
 
   const ambil = regex =>
     (teks.match(regex) || [])[1]?.trim();
 
   const id = ambil(/Nomor Pesanan:\s*(KS-\S+)/i);
-
   const nomorWA = ambil(/WhatsApp:\s*(.+)/i);
-
   const wa = normalisasiWA(nomorWA);
-
   const total = bacaTotal(teks);
-
 
   if (!id || !wa || total === null) {
     return alert(
@@ -163,23 +154,19 @@ $("tambah").onclick = () => {
     );
   }
 
-
   if (data.some(o => o.id === id)) {
     return alert("Pesanan ini sudah pernah dicatat.");
   }
-
 
   data.unshift({
     id,
     wa,
     total,
     teks,
-
     status: "Pending",
     bayar: "Belum dicek",
     catatan: ""
   });
-
 
   $("teks").value = "";
 
@@ -190,11 +177,10 @@ $("tambah").onclick = () => {
 
 
 /* =========================================
-   9. HITUNG TRANSAKSI DAN PENJUALAN
+   9. TAMPILKAN RINGKASAN DAN DATA
 ========================================= */
 
 function render() {
-
   const lunas = data.filter(o =>
     o.bayar === "Terkonfirmasi" &&
     o.status !== "Dibatalkan"
@@ -209,10 +195,11 @@ function render() {
     0
   );
 
+  // Tidak memakai PRODUK.length karena admin
+  // tidak memuat script.js.
 
   $("ringkas").textContent =
-    `Produk aktif: ${PRODUK.length}
-Pesanan: ${data.length}
+    `Total pesanan: ${data.length}
 Pending: ${pending.length}
 Transaksi terkonfirmasi: ${lunas.length}
 Penjualan: ${rp(penjualan)}`;
@@ -223,32 +210,24 @@ Penjualan: ${rp(penjualan)}`;
   ====================================== */
 
   $("list").replaceChildren(
-
     ...data.map(o => {
-
       const artikel = el("article");
       const detail = el("details");
       const catatan = el("input");
-
 
       detail.append(
         el("summary", `${o.id} · ${rp(o.total)}`),
         el("pre", o.teks)
       );
 
-
       catatan.type = "text";
       catatan.value = o.catatan || "";
       catatan.placeholder = "Catatan pemeriksaan";
-
 
       catatan.onchange = () => {
         o.catatan = catatan.value;
         simpan();
       };
-
-
-      /* STATUS PESANAN */
 
       const status = pilih(
         ["Pending", "Diproses", "Selesai", "Dibatalkan"],
@@ -259,9 +238,6 @@ Penjualan: ${rp(penjualan)}`;
         }
       );
 
-
-      /* STATUS PEMBAYARAN */
-
       const pembayaran = pilih(
         ["Belum dicek", "Terkonfirmasi", "Ditolak"],
         o.bayar,
@@ -271,25 +247,18 @@ Penjualan: ${rp(penjualan)}`;
         }
       );
 
-
       artikel.append(
         detail,
-
         el("label", "Status pesanan"),
         status,
-
         el("label", "Pembayaran (cek manual)"),
         pembayaran,
-
         el("label", "Catatan"),
         catatan
       );
 
-
       return artikel;
-
     })
-
   );
 
 
@@ -299,21 +268,15 @@ Penjualan: ${rp(penjualan)}`;
 
   const stampPelanggan = {};
 
-
   lunas
     .filter(o => o.total >= 15000)
     .forEach(o => {
-
       stampPelanggan[o.wa] =
         (stampPelanggan[o.wa] || 0) + 1;
-
     });
 
-
   $("stamp").replaceChildren(
-
     ...Object.entries(stampPelanggan).map(([wa, jumlah]) => {
-
       const sudahDitukar = Number(tukar[wa]) || 0;
 
       const sisa = Math.max(
@@ -321,47 +284,29 @@ Penjualan: ${rp(penjualan)}`;
         jumlah - sudahDitukar * 10
       );
 
-
-      const baris = el(
-        "p",
-        `${wa}: ${sisa} stamp`
-      );
-
+      const baris = el("p", `${wa}: ${sisa} stamp`);
 
       if (sisa >= 10) {
-
         const tombol = el("button", "Tukar hadiah");
 
         tombol.type = "button";
         tombol.className = "btn";
 
-
         tombol.onclick = () => {
-
-          if (!confirm(
-            `Tukarkan 10 stamp milik ${wa}?`
-          )) {
+          if (!confirm(`Tukarkan 10 stamp milik ${wa}?`)) {
             return;
           }
 
           tukar[wa] = sudahDitukar + 1;
-
           simpan();
-
         };
 
-
         baris.append(tombol);
-
       }
 
-
       return baris;
-
     })
-
   );
-
 }
 
 
