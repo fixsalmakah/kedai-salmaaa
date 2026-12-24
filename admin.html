@@ -1,8 +1,233 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin Kedai Salmaaa</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"></head><body><main>
-<section class="kartu"><h1>Catatan Admin Lokal 🍎</h1><p>Data hanya tersimpan di browser dan perangkat ini. Pesanan pelanggan masuk lewat WhatsApp, lalu kamu tempel di sini. Halaman ini tidak punya login yang aman.</p>
-<label>Status di perangkat ini saja<select id="mode"><option value="auto">Otomatis</option><option value="open">OPEN</option><option value="closed">CLOSED</option></select></label></section>
-<section class="kartu"><h2>Ringkasan</h2><p id="ringkas" class="info"></p></section>
-<section class="kartu"><h2>Catat pesanan</h2><label>Tempel pesan WhatsApp<textarea id="teks" rows="6"></textarea></label><button id="tambah" class="btn">Simpan pesanan</button></section>
-<section><h2>Pesanan</h2><div id="list"></div></section>
-<section class="kartu"><h2>Stamp pelanggan</h2><div id="stamp"></div></section>
-</main><script src="script.js"></script><script src="admin.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta name="robots" content="noindex, nofollow">
+
+  <meta
+    name="theme-color"
+    content="#D12D38"
+  >
+
+  <title>Admin Kedai Salmaaa</title>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- CSS Utama -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- CSS Khusus Admin -->
+  <link rel="stylesheet" href="admin.css">
+
+</head>
+
+
+<body>
+
+  <main>
+
+    <!-- =================================
+         HEADER ADMIN
+    ================================== -->
+
+    <section class="kartu admin-header">
+
+      <h1>🍎 Admin Kedai Salmaaa</h1>
+
+      <p>
+        Selamat datang di halaman admin Kedai Salmaaa!
+        Kelola pesanan, pembayaran, dan stamp pelanggan
+        melalui halaman ini.
+      </p>
+
+      <p class="info">
+        Data hanya tersimpan di browser dan perangkat ini.
+        Pesanan pelanggan diterima melalui WhatsApp,
+        kemudian ditempel secara manual di sini.
+      </p>
+
+      <p class="info">
+        ⚠️ Halaman ini belum memiliki sistem login
+        atau keamanan admin.
+      </p>
+
+    </section>
+
+
+    <!-- =================================
+         PENGATURAN STATUS TOKO
+    ================================== -->
+
+    <section class="kartu">
+
+      <h2>⚙️ Status Kedai</h2>
+
+      <label for="mode">
+        Status toko di perangkat ini
+
+        <select id="mode">
+
+          <option value="auto">
+            Otomatis (09.00–22.00 WIB)
+          </option>
+
+          <option value="open">
+            OPEN
+          </option>
+
+          <option value="closed">
+            CLOSED
+          </option>
+
+        </select>
+
+      </label>
+
+      <p class="info">
+        Pengaturan ini hanya berlaku pada browser
+        yang menyimpan data tersebut.
+      </p>
+
+    </section>
+
+
+    <!-- =================================
+         RINGKASAN PENJUALAN
+    ================================== -->
+
+    <section class="kartu">
+
+      <h2>📊 Ringkasan</h2>
+
+      <p
+        id="ringkas"
+        class="info"
+        aria-live="polite"
+      >
+        Memuat ringkasan...
+      </p>
+
+    </section>
+
+
+    <!-- =================================
+         TAMBAH PESANAN
+    ================================== -->
+
+    <section class="kartu">
+
+      <h2>📝 Catat Pesanan</h2>
+
+      <p>
+        Salin seluruh pesan pesanan dari WhatsApp,
+        lalu tempelkan ke kolom berikut.
+      </p>
+
+      <label for="teks">
+        Pesan WhatsApp
+
+        <textarea
+          id="teks"
+          rows="8"
+          placeholder="Tempel pesan pesanan pelanggan di sini..."
+        ></textarea>
+
+      </label>
+
+      <button
+        id="tambah"
+        class="btn besar"
+        type="button"
+      >
+        Simpan Pesanan 🍓
+      </button>
+
+    </section>
+
+
+    <!-- =================================
+         DAFTAR PESANAN
+    ================================== -->
+
+    <section>
+
+      <h2>📦 Daftar Pesanan</h2>
+
+      <div id="list">
+
+        <p>
+          Belum ada pesanan yang dicatat.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         STAMP PELANGGAN
+    ================================== -->
+
+    <section class="kartu">
+
+      <h2>🎁 Stamp Pelanggan</h2>
+
+      <p>
+        Setiap transaksi terkonfirmasi minimal
+        Rp15.000 mendapatkan 1 stamp.
+      </p>
+
+      <div id="stamp">
+
+        <p>
+          Belum ada stamp pelanggan.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================
+         FOOTER ADMIN
+    ================================== -->
+
+    <footer>
+
+      <b>KEDAI SALMAAA ♡</b>
+
+      <p>
+        Admin Dashboard 🍎
+      </p>
+
+      <p>
+        Kelola pesanan dengan teliti!
+      </p>
+
+    </footer>
+
+  </main>
+
+
+  <!-- =================================
+       JAVASCRIPT ADMIN
+  ================================== -->
+
+  <script src="admin.js"></script>
+
+</body>
+
+</html>
