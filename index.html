@@ -1,21 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Kedai Salmaaa</title>
-  <meta name="description" content="Selamat datang di Kedai Salmaaa! Temukan berbagai aplikasi premium dengan harga terjangkau.">
+
+  <meta
+    name="description"
+    content="Selamat datang di Kedai Salmaaa! Temukan berbagai aplikasi premium dengan harga terjangkau."
+  >
 
   <meta name="theme-color" content="#D12D38">
 
-  <!-- Google Fonts -->
+  <!-- GOOGLE FONTS -->
   <link
     href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@500;800&display=swap"
     rel="stylesheet"
   >
 
-  <!-- CSS Website -->
+  <!-- CSS WEBSITE -->
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -27,24 +33,57 @@
 
   <section id="welcome">
 
-    <img
-      src="images/header.jpg"
-      alt="Header Kedai Salmaaa"
-    >
-
     <div class="pintu">
 
-      <span>🍎 🍓 🍎</span>
+      <div class="welcome-dekorasi">
+        <span>🎀</span>
+        <span>🍓</span>
+        <span>🌷</span>
+      </div>
+
+      <p class="welcome-sapaan">
+        HALO KAK, MAU JAJAN APA HARI INI?
+      </p>
 
       <h1>Kedai Salmaaa</h1>
+
+      <p class="welcome-deskripsi">
+        Temukan aplikasi premium favoritmu
+        dengan harga yang bersahabat ♡
+      </p>
+
+      <!-- TRUST SIGNS -->
+      <div class="trust-signs">
+
+        <span class="trust-item">
+          ♡ Trusted Since 2023
+        </span>
+
+        <span class="trust-item">
+          ⚡ Fast Response
+        </span>
+
+        <span class="trust-item">
+          🛡️ Bergaransi
+        </span>
+
+      </div>
+
+      <div class="welcome-ilustrasi">
+        🍓 ♡ 🧸
+      </div>
 
       <button
         id="buka"
         class="btn besar"
         type="button"
       >
-        Buka Kedai
+        Masuk ke Kedai →
       </button>
+
+      <p class="welcome-footer">
+        Made with love by Kedai Salmaaa ♡
+      </p>
 
     </div>
 
@@ -67,7 +106,7 @@
 
       <a href="#testimoni">Testimoni</a>
 
-      <a href="#loyalitas">Kartu Loyalitas</a>
+      <a href="#loyalitas">Loyalty Card</a>
 
       <a href="#faq">FAQ</a>
 
@@ -125,7 +164,7 @@
 
         <h2>Katalog 🍎</h2>
 
-        <!-- Produk dibuat otomatis oleh script.js -->
+        <!-- PRODUK DIBUAT OTOMATIS OLEH SCRIPT.JS -->
 
         <div id="grid"></div>
 
@@ -158,31 +197,37 @@
 
 
       <!-- =================================
-           KARTU LOYALITAS
+           LOYALTY CARD
       ================================== -->
 
       <section id="loyalitas" class="kartu">
 
-        <h2>Kartu Loyalitas</h2>
+        <h2>Loyalty Card</h2>
 
-        <div class="stamp">
-          🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎
-        </div>
+        <img
+          class="loyalty-image"
+          src="images/Loyaltycard.jpg"
+          alt="Loyalty Card Kedai Salmaaa"
+          loading="lazy"
+        >
 
         <p>
-          Setiap belanja minimal Rp15.000,
-          kamu berhak mendapatkan 1 stamp, lho!
-          Kumpulkan 10 stamp dan tukarkan dengan
-          1 aplikasi premium GRATIS dari Kedai Salmaaa! 🎁
-
-          Makasih sudah terus jajan dan support
-          Kedai Salmaaa. Happy shopping, sweetie! ❤️
+          Belanja minimal Rp15.000 dapat 1 stamp.
+          Kalau sudah terkumpul 10 stamp, kamu bisa
+          menukarkannya dengan 1 aplikasi premium
+          gratis dari Kedai Salmaaa! 🎁
         </p>
 
         <p>
+          Makasih sudah terus belanja dan dukung
+          Kedai Salmaaa. Senang banget bisa jadi
+          tempat jajan aplikasi favoritmu! ❤️
+        </p>
+
+        <p class="info">
           Stamp diberikan setelah admin memeriksa
-          transaksimu. Untuk menukar 10 stamp,
-          hubungi admin.
+          transaksimu. Kalau sudah punya 10 stamp
+          dan mau menukarkannya, langsung hubungi admin ya!
         </p>
 
       </section>
@@ -211,12 +256,13 @@
         <details>
 
           <summary>
-            Apakah bukti bayar terkirim otomatis?
+            Bagaimana cara mengirim bukti pembayaran?
           </summary>
 
           <p>
-            Tidak. Lampirkan sendiri di chat
-            WhatsApp setelah pesan terbuka.
+            Screenshot bukti pembayaran dan kirim
+            langsung ke WhatsApp admin setelah
+            melakukan pembayaran.
           </p>
 
         </details>
@@ -426,34 +472,13 @@
     <div id="instruksi"></div>
 
 
-    <!-- BUKTI PEMBAYARAN -->
+    <!-- CATATAN BUKTI PEMBAYARAN -->
 
-    <label>
-
-      Siapkan bukti pembayaran
-
-      <input
-        id="bukti"
-        type="file"
-        accept="image/*,.pdf"
-      >
-
-    </label>
-
-
-    <!-- PERSETUJUAN -->
-
-    <label class="cek">
-
-      <input
-        id="setuju"
-        type="checkbox"
-      >
-
-      Saya akan melampirkan bukti ini sendiri
-      di WhatsApp dan sudah membaca keterangan produk.
-
-    </label>
+    <p class="catatan-pembayaran">
+      💗 Setelah melakukan pembayaran, screenshot
+      bukti pembayaran dan kirim ke WhatsApp admin,
+      ya kak!
+    </p>
 
 
     <!-- PESAN VALIDASI -->
@@ -486,4 +511,5 @@
   <script src="script.js"></script>
 
 </body>
+
 </html>
